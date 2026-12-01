@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+
+<html lang="es-AR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Documentos | E.T. N° 35 “Ing. Eduardo Latzina”</title>
+<meta content="Consultá documentos públicos y planes de estudio de la E.T. N° 35." name="description"/>
+<meta content="#c50000" name="theme-color"/>
+<link href="assets/img/favicon-32.png" rel="icon" sizes="32x32"/>
+<link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="assets/css/estilos.css" rel="stylesheet"/>
+<script defer="" src="assets/js/config.js"></script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script defer="" src="assets/js/supabase-config.js"></script>
+<script defer="" src="assets/js/roles.js"></script>
+<script defer="" src="assets/data/novedades.js"></script>
+<script defer="" src="assets/data/documentos.js"></script>
+<script defer="" src="assets/js/layout.js"></script>
+<script defer="" src="assets/js/main.js"></script>
+</head>
+<body data-page="documentos">
+<div id="site-header"></div>
+<main id="contenido">
+<header class="page-hero">
+<div class="container">
+<nav aria-label="Ruta" class="breadcrumb"><a href="index.html">Inicio</a> / Documentos</nav>
+<h1>Documentos de la escuela</h1>
+<p>Consultá planes de estudio y documentación pública.</p>
+</div>
+</header>
+<!-- NOVEDADES (datos: assets/data/novedades.js + lo que publique el administrador) -->
+
+<!-- MESAS DE EXAMEN (datos: assets/data/documentos.js → ET35_MESAS) -->
+
+<!-- DOCUMENTOS (datos: assets/data/documentos.js → ET35_DOCUMENTOS) -->
+<section class="section" id="documentos">
+<div class="container" id="documentos-buscador">
+
+<!-- Solo para el administrador -->
+<div class="admin-box" data-admin="documentos" data-boton="Agregar documento" data-nuevo="Agregar un documento" data-titulo-editar="Editar documento" hidden="">
+<details>
+<summary><span class="admin-etiqueta">Administrador</span> <span data-af-titulo="">Agregar un documento</span></summary>
+<form novalidate="">
+<div class="form-grid">
+<label class="form-campo form-ancho">
+<span>Título</span>
+<input class="input" maxlength="150" name="titulo" placeholder="Ej.: Calendario escolar 2027" required=""/>
+</label>
+<label class="form-campo">
+<span>Tipo</span>
+<select class="select" name="tipo" required="">
+<option>Plan de estudios</option>
+<option>Calendario</option>
+<option>Formulario</option>
+<option>Reglamento</option>
+<option>Otro</option>
+</select>
+</label>
+<label class="form-campo">
+<span>Fecha</span>
+<input class="input" data-hoy="" name="fecha" required="" type="date"/>
+</label>
+<label class="form-campo form-ancho">
+<span>Link al documento</span>
+<input class="input" data-link="" name="url" placeholder="https://… o un PDF del sitio, ej.: assets/docs/calendario.pdf" required=""/>
+</label>
+<label class="form-campo form-ancho">
+<span>Descripción</span>
+<textarea class="input" maxlength="400" name="descripcion" placeholder="Ej.: Res. 123/MEDGC/26 — qué contiene el documento." required="" rows="3"></textarea>
+</label>
+</div>
+<p class="form-error" hidden="" role="alert"></p>
+<div class="btn-row">
+<button class="btn btn-primary" data-af-enviar="" type="submit">Agregar documento</button>
+<button class="btn btn-outline" data-af-cancelar="" hidden="" type="button">Cancelar edición</button>
+<button class="btn-texto" data-af-restablecer="" type="button">Volver a los documentos originales</button>
+</div>
+</form>
+</details>
+</div>
+<div class="toolbar">
+<div class="field">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 9.5 16a6.5 6.5 0 0 0 4.2-1.6l.3.3v.8l5 5 1.5-1.5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"></path></svg>
+<label class="visually-hidden" for="q-doc">Buscar documento</label>
+<input autocomplete="off" class="input input-search" id="q-doc" placeholder="Buscar documento…" type="search"/>
+</div>
+<label class="visually-hidden" for="f-tipo">Tipo de documento</label>
+<select class="select" id="f-tipo"><option value="">Todos los tipos</option></select>
+</div>
+<ul aria-live="polite" class="lista-docs" id="lista-documentos"></ul>
+</div>
+</section>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>

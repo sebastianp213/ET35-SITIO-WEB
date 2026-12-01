@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+
+<html lang="es-AR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Mesas de examen | E.T. N° 35 “Ing. Eduardo Latzina”</title>
+<meta content="Consultá fechas, materias, turnos y aulas de las mesas de examen de la E.T. N° 35." name="description"/>
+<meta content="#c50000" name="theme-color"/>
+<link href="assets/img/favicon-32.png" rel="icon" sizes="32x32"/>
+<link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="assets/css/estilos.css" rel="stylesheet"/>
+<script defer="" src="assets/js/config.js"></script>
+<script defer="" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script defer="" src="assets/js/supabase-config.js"></script>
+<script defer="" src="assets/js/roles.js"></script>
+<script defer="" src="assets/data/novedades.js"></script>
+<script defer="" src="assets/data/documentos.js"></script>
+<script defer="" src="assets/js/layout.js"></script>
+<script defer="" src="assets/js/main.js"></script>
+</head>
+<body data-page="mesas">
+<div id="site-header"></div>
+<main id="contenido">
+<header class="page-hero">
+<div class="container">
+<nav aria-label="Ruta" class="breadcrumb"><a href="index.html">Inicio</a> / Mesas de examen</nav>
+<h1>Mesas de examen</h1>
+<p>Buscá por materia, curso o especialidad.</p>
+</div>
+</header>
+<!-- NOVEDADES (datos: assets/data/novedades.js + lo que publique el administrador) -->
+
+<!-- MESAS DE EXAMEN (datos: assets/data/documentos.js → ET35_MESAS) -->
+<section class="section" id="mesas">
+<div class="container" id="mesas-buscador">
+
+<!-- Solo para el administrador -->
+<div class="admin-box" data-admin="mesas" data-boton="Agregar mesa" data-nuevo="Agregar una mesa de examen" data-titulo-editar="Editar mesa de examen" hidden="">
+<details>
+<summary><span class="admin-etiqueta">Administrador</span> <span data-af-titulo="">Agregar una mesa de examen</span></summary>
+<form novalidate="">
+<div class="form-grid form-grid-3">
+<label class="form-campo form-ancho">
+<span>Materia</span>
+<input class="input" maxlength="100" name="materia" placeholder="Ej.: Matemática" required=""/>
+</label>
+<label class="form-campo">
+<span>Curso</span>
+<select class="select" name="curso" required="">
+<option>1°</option><option>2°</option><option>3°</option>
+<option>4°</option><option>5°</option><option>6°</option>
+</select>
+</label>
+<label class="form-campo">
+<span>Especialidad</span>
+<select class="select" name="especialidad" required="">
+<option>Ciclo Básico</option>
+<option>Automotores</option>
+<option>Computación</option>
+</select>
+</label>
+<label class="form-campo">
+<span>Turno</span>
+<select class="select" name="turno" required="">
+<option>Diciembre</option>
+<option>Febrero</option>
+<option>Julio</option>
+<option>Otro</option>
+</select>
+</label>
+<label class="form-campo">
+<span>Fecha</span>
+<input class="input" data-hoy="" name="fecha" required="" type="date"/>
+</label>
+<label class="form-campo">
+<span>Hora</span>
+<input class="input" name="hora" required="" type="time" value="08:00"/>
+</label>
+<label class="form-campo">
+<span>Aula</span>
+<input class="input" maxlength="30" name="aula" placeholder="Ej.: 12 o Taller 2" required=""/>
+</label>
+</div>
+<p class="form-error" hidden="" role="alert"></p>
+<div class="btn-row">
+<button class="btn btn-primary" data-af-enviar="" type="submit">Agregar mesa</button>
+<button class="btn btn-outline" data-af-cancelar="" hidden="" type="button">Cancelar edición</button>
+<button class="btn-texto" data-af-restablecer="" type="button">Volver a las mesas originales</button>
+</div>
+</form>
+</details>
+</div>
+<div class="field" style="margin-bottom:20px">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 9.5 16a6.5 6.5 0 0 0 4.2-1.6l.3.3v.8l5 5 1.5-1.5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"></path></svg>
+<label class="visually-hidden" for="q-mesa">Buscar mesa de examen</label>
+<input autocomplete="off" class="input input-search" id="q-mesa" placeholder="Ej.: matemática, 4°, computación…" type="search"/>
+</div>
+<div aria-live="polite" id="lista-mesas"></div>
+</div>
+</section>
+<!-- DOCUMENTOS (datos: assets/data/documentos.js → ET35_DOCUMENTOS) -->
+
+</main>
+<div id="site-footer"></div>
+</body>
+</html>
